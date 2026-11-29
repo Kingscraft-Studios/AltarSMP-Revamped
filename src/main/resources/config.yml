@@ -1,0 +1,178 @@
+# ============================================================
+# General Settings
+# ============================================================
+
+general:
+  sharpness: 7
+  legendary-limit: -1 # -1 disables the limit
+  reset-hearts-on-relog: true
+  announce-destroying-legendaries: true
+  true-damage: true
+  bossbar-update-interval: 1
+  drop-heads: true
+  give-dropped-head-to-killer: false # if false it drops on ground
+
+
+# ============================================================
+# Events
+# ============================================================
+
+events:
+
+  # Bingo Event
+  bingo:
+    duration: 60 # Minutes
+
+  # Copper Leggings Event
+  leggings:
+    duration: 30 # Minutes
+    announce-interval: 60 # Seconds
+
+  # Copper Helmet Event
+  helmet:
+    announce-interval: 60
+    fragment-give-interval: 30
+
+  # Copper Chestplate Event
+  copper-chestplate:
+    announce-interval: 60 # Seconds
+    lightning:
+      interval: 5 # Ticks
+      radius: 50
+
+
+# ============================================================
+# Equipment
+# ============================================================
+
+copper-armor:
+  leggings:
+    max-damage: 30
+
+  chestplate:
+    damage: 5
+
+  helmet:
+    strength-amplifier: 1
+
+
+# ============================================================
+# Item Drops
+# ============================================================
+
+drop-chance:
+
+  warden-heart: 100
+  dragon-heart: 100
+  fragment-of-the-sea: 100
+
+
+# ============================================================
+# Vampire System
+# ============================================================
+
+vampire:
+  enabled: false # Move to data.yml
+  backstab-damage: 2.0
+
+  contagion:
+    ritual-duration: 10 # Minutes
+    signal-health: 50
+
+  winner: null # Move to data.yml
+
+
+# ============================================================
+# Integrations / Hooks
+# ============================================================
+
+hooks:
+  worldguard: false
+  luckperms: false
+
+
+# ============================================================
+# Altar Crafting
+# ============================================================
+#
+# Controls how players obtain legendaries from altars.
+#
+# Modes:
+#   ORIGINAL - Instant crafting, no requirements.
+#   PLAYERS  - Crafting is locked until a required number of
+#              players are online.
+#   RITUAL   - Crafting starts a timed ritual. When completed,
+#              the legendary drops above the STRUCTURE_BLOCK.
+#              Active rituals survive restarts via rituals.yml.
+#
+# Announcement text and sounds are hardcoded intentionally.
+# Only toggles and numerical settings are configurable.
+#
+
+altar-crafting:
+
+  mode: ORIGINAL # ORIGINAL | PLAYERS | RITUAL
+
+  # ----------------------------------------------------------
+  # Players Preset
+  # ----------------------------------------------------------
+
+  players:
+    required-players: 6 # Online players required. 0 disables the gate.
+    count-ops: true # Should operators count toward the requirement?
+    announce: true # Broadcast when the server crosses the requirement.
+    locked-message-cooldown: 2 # Seconds between locked messages per player.
+
+  # ----------------------------------------------------------
+  # Ritual Preset
+  # ----------------------------------------------------------
+
+  ritual:
+    duration-minutes: 5 # Ritual duration. Minimum 1 minute.
+
+    # Announcements
+    announce-start: true # Broadcast who started it, coordinates and dimension.
+    announce-completion: true # Broadcast when the ritual finishes.
+    announce-reminders: true # Broadcast periodic countdown reminders.
+    reminder-interval-minutes: 1 # Minutes between reminders. 0 disables them.
+
+    # Visual Effects
+    item-display-scale: 2.5 # Floating legendary display scale.
+    ritual-particles: true # Beam, expanding rings and sparks.
+    ritual-bossbar: true # Countdown boss bar visible to the entire server.
+
+
+# ============================================================
+# Weapons Settings
+# ============================================================
+
+weapons:
+
+  crazy-slot:
+    cooldown: 60
+    duration: 30
+    # Weapons obtainable through Crazy Slots, Reroller and Selectors
+    obtainable:
+      - BLOODLUST
+      - PURE_BLADE
+      - EARTH_GAUNTLET
+      - WITHERED_BONE_BLADE
+      - SHADOW_BLADE
+      - CUTLASS
+      - PALADIN_AXE
+      - WINDWEAVER
+      - BONE_BLADE
+      - VULCAN_CROSSBOW
+      - FROST_SCYTHE
+      - HYPERION
+      - NIGHTPIERCER
+      - STRIKER
+      - ECLIPSE
+      - PALE_CANNON
+      - ECHO
+      - KNIGHTFALL
+      - TIDEBREAKER
+      - ANCIENTBLADE
+      - WITHERSYMBIOTE
+      - OMEN
+      - DRAGONREND
