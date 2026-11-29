@@ -1,0 +1,9 @@
+name: AltarSMP
+prefix: AltarSMP
+version: '${version}'
+
+main: net.kingscraft.altarsmp.AltarSMP
+api-version: '26.3'
+load: POSTWORLD
+
+authors: [ Kingscraft-Studios ]
