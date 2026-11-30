@@ -28,16 +28,20 @@ public final class Config {
         this.configuration = plugin.getConfig();
     }
 
-    public String getString(String path) {
-        return configuration.getString(path);
+    public String getString(String path, String def) {
+        return configuration.getString(path, def);
     }
 
-    public int getInt(String path) {
-        return configuration.getInt(path);
+    public int getInt(String path, int def) {
+        return configuration.getInt(path, def);
     }
 
-    public boolean getBoolean(String path) {
-        return configuration.getBoolean(path);
+    public boolean getBoolean(String path, boolean def) {
+        return configuration.getBoolean(path, def);
+    }
+
+    public double getDouble(String path, double def) {
+        return configuration.getDouble(path, def);
     }
 
     public void set(String path, Object value) {

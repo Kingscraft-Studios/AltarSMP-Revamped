@@ -1,6 +1,7 @@
 package net.kingscraft.altarsmp;
 
 import net.kingscraft.altarsmp.config.Config;
+import net.kingscraft.altarsmp.item.CustomItemRegistry;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -10,14 +11,19 @@ public final class AltarSMP extends JavaPlugin {
     public KnightFallKillTracker KNIGHTFALL_KILL_TRACKER;
     private Config config;
 
+    private static AltarSMP instance;
+
     @Override
     public void onEnable() {
+        instance = this;
         config = new Config(this);
         config.load();
 
         BLOODLUST_KILL_TRACKER = new KillTracker(this, KillType.BLOODLUST);
         ANCIENTBLADE_KILL_TRACKER = new KillTracker(this, KillType.ANCIENTBLADE);
         KNIGHTFALL_KILL_TRACKER = new KnightFallKillTracker(this);
+
+        CustomItemRegistry.create();
 
         // bStats
         new Metrics(this, 34971);
@@ -35,5 +41,13 @@ public final class AltarSMP extends JavaPlugin {
 
         if (this.ANCIENTBLADE_KILL_TRACKER != null)
             this.ANCIENTBLADE_KILL_TRACKER.flush();
+    }
+
+    public Config getConfigManager() {
+        return config;
+    }
+
+    public static AltarSMP getInstance() {
+        return instance;
     }
 }
