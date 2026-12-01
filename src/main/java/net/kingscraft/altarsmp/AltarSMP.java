@@ -47,6 +47,10 @@ public final class AltarSMP extends JavaPlugin {
         return config;
     }
 
+    public KillTracker getBloodlustKillTracker() { return BLOODLUST_KILL_TRACKER; }
+    public KillTracker getAncientbladeKillTracker() { return ANCIENTBLADE_KILL_TRACKER; }
+    public KnightFallKillTracker getKnightfallKillTracker() { return KNIGHTFALL_KILL_TRACKER; }
+
     public static AltarSMP getInstance() {
         return instance;
     }

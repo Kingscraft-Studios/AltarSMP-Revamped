@@ -11,9 +11,11 @@ import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 import org.joml.Math;
 
 import java.util.List;
@@ -352,6 +354,31 @@ public class CustomItemBuilder {
         itemMeta.addEnchant(Enchantment.LOOTING, 3, true);
         itemMeta.setTooltipStyle(new NamespacedKey("minecraft", "pure"));
         itemStack.setItemMeta(itemMeta);
+        return itemStack;
+    }
+
+    public static ItemStack createKnightfall(Player player) {
+        ItemStack itemStack = new ItemStack(Material.MACE);
+        ItemMeta meta = itemStack.getItemMeta();
+
+        int kills = 0;
+
+        if (player != null) {
+            kills = AltarSMP.getInstance().getKnightfallKillTracker().getKillCount(player);
+        }
+
+        ItemUtil.applyKnightfallDisplay(meta, kills);
+        meta.lore(SeasonOneMessages.getKnightfallLore(kills));
+
+        meta.displayName(Component.text("Knightfall", NamedTextColor.WHITE, TextDecoration.BOLD));
+        meta.setUnbreakable(true);
+        meta.setTooltipStyle(new NamespacedKey("minecraft", "pure"));
+        meta.getPersistentDataContainer().set(new NamespacedKey("altarsmp", "knightfall"), PersistentDataType.BOOLEAN, true);
+
+        itemStack.setItemMeta(meta);
+        //TODO: Fix ME!
+//        KnightfallEnchantments.apply(player, itemStack);
+
         return itemStack;
     }
 

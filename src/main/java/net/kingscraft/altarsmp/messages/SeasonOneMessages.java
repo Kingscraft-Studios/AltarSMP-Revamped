@@ -2,6 +2,7 @@ package net.kingscraft.altarsmp.messages;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 
 import java.util.List;
@@ -396,6 +397,45 @@ public class SeasonOneMessages {
             text("<white>True Invisibility <gray>for <white>4 seconds."),
             text("<dark_gray>30s Cooldown")
     );
+
+    public static List<Component> getKnightfallLore(int kills) {
+        var killsTag = Placeholder.parsed("kills", String.valueOf(kills));
+
+        return List.of(
+                text("<dark_gray>The Moon Shines Bright On a Dark Knight."),
+                text("<red>Kills: <kills>", killsTag), // Dynamically replaces <kills>
+                Component.space(),
+                text("<white><bold>ᴄʟᴏᴀᴋ</bold> <#C4F5FF><bold>[0 Kills]</bold>"),
+                text("<gray>10% chance to gain <white>True Invisibility"),
+                text("<gray>for <white>3 seconds on hit."),
+                Component.space(),
+                text("<white><bold>ᴡɪɴᴅ ʙᴜʀꜱᴛ</bold> <#C4F5FF><bold>[2 Kills]</bold>"),
+                text("<gray>Allows the Hammer to be enchanted"),
+                text("<gray>with Wind Burst."),
+                Component.space(),
+                text("<white><bold>ɢʀᴀᴘᴘʟɪɴɢ ʜᴏᴏᴋ</bold> <#C4F5FF><bold>[4 Kills]</bold>"),
+                text("<#929292><bold>(<#A0A0A0>ᴏ<#ADADAD>ꜰ<#BBBBBB>ꜰ<#C9C9C9>ʜ<#D6D6D6>ᴀ<#E4E4E4>ɴ<#F1F1F1>ᴅ<#FFFFFF>)</bold>"),
+                text("<gray>Hook onto a block and pull yourself"),
+                text("<gray>towards it. Reaching the end of the chain "),
+                text("<gray>in time makes you leap "),
+                text("<dark_gray>x3 10s Cooldown. "),
+                Component.space(),
+                text("<white><bold>ꜱᴘᴇᴇᴅ 2</bold> <#C4F5FF><bold>[6 Kills]</bold>"),
+                text("<gray>Grants the holder permanent Speed II. "),
+                text("<gray>while holding the hammer"),
+                Component.space(),
+                text("<white><bold>ᴅᴇɴꜱɪᴛʏ / ʙʀᴇᴀᴄʜ</bold> <#C4F5FF><bold>[8 Kills]</bold>"),
+                text("<gray>Allows the Hammer to be enchanted"),
+                text("<gray>with either Density or Breach."),
+                Component.space(),
+                text("<white><bold>ʜᴀᴍᴍᴇʀ ᴛʜʀᴏᴡ</bold> <#C4F5FF><bold>[10 Kills]</bold>"),
+                text("<#929292><bold>(<#999999>ᴄ<#A1A1A1>ʀ<#A8A8A8>ᴏ<#AFAFAF>ᴜ<#B6B6B6>ᴄ<#BEBEBE>ʜ<#C5C5C5>+<#CCCCCC>ᴏ<#D3D3D3>ꜰ<#DBDBDB>ꜰ<#E2E2E2>ʜ<#E9E9E9>ᴀ<#F0F0F0>ɴ<#F8F8F8>ᴅ<#FFFFFF>)</bold>"),
+                text("<gray>Throw your Hammer in the direction"),
+                text("<gray>you are looking, dealing massive damage"),
+                text("<gray>and pulling the enemy towards you."),
+                text("<dark_gray>30s Cooldown.")
+        );
+    }
 
     public static final List<Component> WEAPON_HANDLE = List.of(
             text("<gray>Used to forge Mythical Weapons")

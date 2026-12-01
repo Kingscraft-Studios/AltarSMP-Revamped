@@ -30,4 +30,17 @@ public class ItemUtil {
         component.setFloats(List.of((float) value));
         itemMeta.setCustomModelDataComponent(component);
     }
+
+    public static void applyKnightfallDisplay(ItemMeta itemMeta, int kills) {
+        if (itemMeta == null) {
+            return;
+        }
+        if (kills >= 10) {
+            setCustomModelData(itemMeta, 3);
+        } else if (kills >= 4) {
+            setCustomModelData(itemMeta, 2);
+        } else {
+            setCustomModelData(itemMeta, 1);
+        }
+    }
 }

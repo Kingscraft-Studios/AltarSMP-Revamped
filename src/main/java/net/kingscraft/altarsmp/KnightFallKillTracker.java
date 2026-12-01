@@ -14,7 +14,7 @@ public class KnightFallKillTracker extends KillTracker {
         if (!this.plugin.isEnabled()) {
             return;
         }
-        // TODO: Run a Bukkit Task which readds the Enchantments which was originally on the Mace.
+        // TODO: FIX ME!
 //        this.plugin.getServer().getScheduler().runTask(this.plugin, () -> KnightfallEnchantments.applyToAll(player));
     }
 }

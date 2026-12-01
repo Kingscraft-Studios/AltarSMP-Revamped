@@ -21,7 +21,9 @@ public class CustomItemRegistry {
     private static ItemStack paleCannon;
     private static ItemStack echo;
     private static ItemStack eclipse;
-//    private static ItemStack knightfall;
+    private static ItemStack frostScythe;
+    private static ItemStack illusionWand;
+    private static ItemStack knightfall;
 //    private static ItemStack contagionSignal;
 //
 //    private static ItemStack copperHelmet;
@@ -66,6 +68,9 @@ public class CustomItemRegistry {
         paleCannon = CustomItemBuilder.createPaleCannon();
         echo = CustomItemBuilder.createEcho();
         eclipse = CustomItemBuilder.createEclipse();
+        frostScythe = CustomItemBuilder.createFrostScythe();
+        illusionWand = CustomItemBuilder.createIllusionWand();
+        knightfall = CustomItemBuilder.createKnightfall(null);
 
         wardenHeart = CustomItemBuilder.createWardenHeart();
         weaponHandle = CustomItemBuilder.createWeaponHandle();
@@ -96,6 +101,9 @@ public class CustomItemRegistry {
     public static ItemStack getPaleCannon() { return paleCannon.clone(); }
     public static ItemStack getEcho() { return echo.clone(); }
     public static ItemStack getEclipse() { return eclipse.clone(); }
+    public static ItemStack getFrostScythe() { return frostScythe.clone(); }
+    public static ItemStack getIllusionWand() { return illusionWand.clone(); }
+    public static ItemStack getKnightfall() { return knightfall.clone(); }
 
     public static ItemStack getWardenHeart() { return wardenHeart.clone(); }
     public static ItemStack getWeaponHandle() { return weaponHandle.clone(); }
