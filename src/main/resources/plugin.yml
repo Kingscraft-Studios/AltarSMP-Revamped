@@ -22,7 +22,7 @@ permissions:
   altarsmp.setkills:
     description: Allows use of /setkills.
     default: op
-  altar.knightfall:
+  altarsmp.knightfall:
     description: Allows choosing the Knightfall mace enchant path.
     default: true
 
