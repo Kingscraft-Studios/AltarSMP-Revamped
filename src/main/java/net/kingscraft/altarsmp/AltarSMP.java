@@ -1,15 +1,25 @@
 package net.kingscraft.altarsmp;
 
+import net.kingscraft.altarsmp.ability.AbilityCooldownManager;
+import net.kingscraft.altarsmp.ability.AbilityDispatcher;
+import net.kingscraft.altarsmp.ability.AbilityInputListener;
+import net.kingscraft.altarsmp.ability.AbilityRegistry;
+import net.kingscraft.altarsmp.ability.abilities.Abilities;
 import net.kingscraft.altarsmp.config.Config;
 import net.kingscraft.altarsmp.item.CustomItemRegistry;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 
 public final class AltarSMP extends JavaPlugin {
     public KillTracker BLOODLUST_KILL_TRACKER;
     public KillTracker ANCIENTBLADE_KILL_TRACKER;
     public KnightFallKillTracker KNIGHTFALL_KILL_TRACKER;
     private Config config;
+    private AbilityCooldownManager cooldownManager;
+    private AbilityDispatcher dispatcher;
+    private AbilityRegistry abilityRegistry;
+    private BukkitTask cooldownPruneTask;
 
     private static AltarSMP instance;
 
@@ -25,12 +35,28 @@ public final class AltarSMP extends JavaPlugin {
 
         CustomItemRegistry.create();
 
+        cooldownManager = new AbilityCooldownManager();
+        dispatcher = new AbilityDispatcher(cooldownManager);
+        abilityRegistry = new AbilityRegistry();
+
+        abilityRegistry.register("knightfall", Abilities.KNIGHTFALL_PRIMARY, Abilities.KNIGHTFALL_SECONDARY);
+
+        getServer().getPluginManager().registerEvents( new AbilityInputListener(abilityRegistry, dispatcher), this);
+
+        // Periodically drop expired cooldown entries so the map cannot grow forever.
+        cooldownPruneTask = getServer().getScheduler().runTaskTimer(this, cooldownManager::pruneExpired, 20L * 60, 20L * 60);
+
         // bStats
         new Metrics(this, 34971);
     }
 
     @Override
     public void onDisable() {
+        if (cooldownPruneTask != null) {
+            cooldownPruneTask.cancel();
+            cooldownPruneTask = null;
+        }
+
         config.save();
 
         if (this.BLOODLUST_KILL_TRACKER != null)
@@ -50,6 +76,10 @@ public final class AltarSMP extends JavaPlugin {
     public KillTracker getBloodlustKillTracker() { return BLOODLUST_KILL_TRACKER; }
     public KillTracker getAncientbladeKillTracker() { return ANCIENTBLADE_KILL_TRACKER; }
     public KnightFallKillTracker getKnightfallKillTracker() { return KNIGHTFALL_KILL_TRACKER; }
+
+    public AbilityCooldownManager getCooldownManager() { return cooldownManager; }
+    public AbilityDispatcher getAbilityDispatcher() { return dispatcher; }
+    public AbilityRegistry getAbilityRegistry() { return abilityRegistry; }
 
     public static AltarSMP getInstance() {
         return instance;

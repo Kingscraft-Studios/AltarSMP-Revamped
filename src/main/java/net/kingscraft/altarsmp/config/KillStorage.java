@@ -19,16 +19,16 @@ public class KillStorage {
     private KillStorage(AltarSMP plugin) {
         this.plugin = plugin;
         if (!this.plugin.getDataFolder().exists()) {
-            if (this.plugin.getDataFolder().mkdirs()) {
-                this.plugin.getLogger().warning("Unable to create File Directories");
+            if (!this.plugin.getDataFolder().mkdirs()) {
+                this.plugin.getLogger().warning("Unable to create plugin data directory");
             }
         }
 
         this.dataFile = new File(this.plugin.getDataFolder(), "kills.yml");
         if (!this.dataFile.exists()) {
             try {
-                if (this.dataFile.createNewFile()) {
-                    this.plugin.getLogger().warning("Unable to create new file");
+                if (!this.dataFile.createNewFile()) {
+                    this.plugin.getLogger().warning("Unable to create kills.yml");
                 }
             } catch (IOException exception) {
                 this.plugin.getLogger().severe("Exception while creating file: " + exception);
