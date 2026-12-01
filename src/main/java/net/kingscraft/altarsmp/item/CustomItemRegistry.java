@@ -1,6 +1,7 @@
 package net.kingscraft.altarsmp.item;
 
 import net.kingscraft.altarsmp.util.ItemUtil;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class CustomItemRegistry {
@@ -135,8 +136,9 @@ public class CustomItemRegistry {
     public static ItemStack getEclipse() { return eclipse.clone(); }
     public static ItemStack getFrostScythe() { return frostScythe.clone(); }
     public static ItemStack getIllusionWand() { return illusionWand.clone(); }
-    //TODO: Fix getKnightfall method to accept a Player and then rebuild and then return!
-    public static ItemStack getKnightfall() { return knightfall.clone(); }
+    public static ItemStack getKnightfall(Player player) {
+        return ItemUtil.applyKnightfallKills(knightfall.clone(), player);
+    }
 
     public static ItemStack getWardenHeart() { return wardenHeart.clone(); }
     public static ItemStack getWeaponHandle() { return weaponHandle.clone(); }

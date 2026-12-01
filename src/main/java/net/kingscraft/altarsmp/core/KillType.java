@@ -1,4 +1,4 @@
-package net.kingscraft.altarsmp;
+package net.kingscraft.altarsmp.core;
 
 public enum KillType {
     KNIGHTFALL("KnightFall"),

@@ -7,3 +7,22 @@ api-version: '26.3'
 load: POSTWORLD
 
 authors: [ Kingscraft-Studios ]
+
+commands:
+  setkills:
+    description: Set a player's kill count for a weapon tracker.
+    usage: /<command> <knightfall | ancientblade | bloodlust> <Player> <amount>
+    permission: altarsmp.setkills
+  knightfall:
+    description: Choose your Knightfall mace enchant path.
+    usage: /<command> path
+    permission: altar.knightfall
+
+permissions:
+  altarsmp.setkills:
+    description: Allows use of /setkills.
+    default: op
+  altar.knightfall:
+    description: Allows choosing the Knightfall mace enchant path.
+    default: true
+

@@ -1,21 +1,12 @@
-# ============================================================
-# General Settings
-# ============================================================
-
 general:
   sharpness: 7
   legendary-limit: -1 # -1 disables the limit
   reset-hearts-on-relog: true
   announce-destroying-legendaries: true
   true-damage: true
-  bossbar-update-interval: 1
   drop-heads: true
   give-dropped-head-to-killer: false # if false it drops on ground
 
-
-# ============================================================
-# Events
-# ============================================================
 
 events:
 
@@ -41,10 +32,6 @@ events:
       radius: 50
 
 
-# ============================================================
-# Equipment
-# ============================================================
-
 copper-armor:
   leggings:
     max-damage: 30
@@ -56,20 +43,11 @@ copper-armor:
     strength-amplifier: 1
 
 
-# ============================================================
-# Item Drops
-# ============================================================
-
 drop-chance:
 
   warden-heart: 100
   dragon-heart: 100
   fragment-of-the-sea: 100
-
-
-# ============================================================
-# Vampire System
-# ============================================================
 
 vampire:
   enabled: false # Move to data.yml
@@ -81,51 +59,19 @@ vampire:
 
   winner: null # Move to data.yml
 
-
-# ============================================================
-# Integrations / Hooks
-# ============================================================
-
 hooks:
   worldguard: false
   luckperms: false
 
-
-# ============================================================
-# Altar Crafting
-# ============================================================
-#
-# Controls how players obtain legendaries from altars.
-#
-# Modes:
-#   ORIGINAL - Instant crafting, no requirements.
-#   PLAYERS  - Crafting is locked until a required number of
-#              players are online.
-#   RITUAL   - Crafting starts a timed ritual. When completed,
-#              the legendary drops above the STRUCTURE_BLOCK.
-#              Active rituals survive restarts via rituals.yml.
-#
-# Announcement text and sounds are hardcoded intentionally.
-# Only toggles and numerical settings are configurable.
-#
-
 altar-crafting:
 
   mode: ORIGINAL # ORIGINAL | PLAYERS | RITUAL
-
-  # ----------------------------------------------------------
-  # Players Preset
-  # ----------------------------------------------------------
 
   players:
     required-players: 6 # Online players required. 0 disables the gate.
     count-ops: true # Should operators count toward the requirement?
     announce: true # Broadcast when the server crosses the requirement.
     locked-message-cooldown: 2 # Seconds between locked messages per player.
-
-  # ----------------------------------------------------------
-  # Ritual Preset
-  # ----------------------------------------------------------
 
   ritual:
     duration-minutes: 5 # Ritual duration. Minimum 1 minute.
@@ -141,17 +87,12 @@ altar-crafting:
     ritual-particles: true # Beam, expanding rings and sparks.
     ritual-bossbar: true # Countdown boss bar visible to the entire server.
 
-
-# ============================================================
-# Weapons Settings
-# ============================================================
-
 weapons:
 
   crazy-slot:
     cooldown: 60
     duration: 30
-    # Weapons obtainable through Crazy Slots, Reroller and Selectors
+    # Weapons obtainable through Crazy Slots
     obtainable:
       - BLOODLUST
       - PURE_BLADE
@@ -176,3 +117,418 @@ weapons:
       - WITHERSYMBIOTE
       - OMEN
       - DRAGONREND
+
+#██████╗░░█████╗░██╗░░░░░███████╗  ░██████╗░██╗░░░██╗███╗░░██╗
+#██╔══██╗██╔══██╗██║░░░░░██╔════╝  ██╔════╝░██║░░░██║████╗░██║
+#██████╔╝███████║██║░░░░░█████╗░░  ██║░░██╗░██║░░░██║██╔██╗██║
+#██╔═══╝░██╔══██║██║░░░░░██╔══╝░░  ██║░░╚██╗██║░░░██║██║╚████║
+#██║░░░░░██║░░██║███████╗███████╗  ╚██████╔╝╚██████╔╝██║░╚███║
+#╚═╝░░░░░╚═╝░░╚═╝╚══════╝╚══════╝  ░╚═════╝░░╚═════╝░╚═╝░░╚══╝
+palecannonCooldown: 30
+paleMaxDistance: 50
+paleGravity: 0.0025
+palePower: 2
+paleDamage: 8
+paleParticleEffects: true
+
+paleRootsCooldown: 45
+paleRootsCount: 12
+paleRootsDuration: 10
+paleRootsDamage: 3
+
+#███████╗░█████╗░██╗░░██╗░█████╗░
+#██╔════╝██╔══██╗██║░░██║██╔══██╗
+#█████╗░░██║░░╚═╝███████║██║░░██║
+#██╔══╝░░██║░░██╗██╔══██║██║░░██║
+#███████╗╚█████╔╝██║░░██║╚█████╔╝
+#╚══════╝░╚════╝░╚═╝░░╚═╝░╚════╝░
+echoShriekDuration: 10
+echoSonicBlastCooldown: 40
+echoSonicDamage: 10
+echoSonicThrowMax: 30
+echoSonicThrowStrength: 2
+echoSonicGravity: 0
+
+
+# ██████╗░░█████╗░███╗░░██╗███████╗       ██████╗░██╗░░░░░░█████╗░██████╗░███████╗
+# ██╔══██╗██╔══██╗████╗░██║██╔════╝       ██╔══██╗██║░░░░░██╔══██╗██╔══██╗██╔════╝
+# ██████╦╝██║░░██║██╔██╗██║█████╗░░       ██████╦╝██║░░░░░███████║██║░░██║█████╗░░
+# ██╔══██╗██║░░██║██║╚████║██╔══╝░░       ██╔══██╗██║░░░░░██╔══██║██║░░██║██╔══╝░░
+# ██████╦╝╚█████╔╝██║░╚███║███████╗       ██████╦╝███████╗██║░░██║██████╔╝███████╗
+# ╚═════╝░░╚════╝░╚═╝░░╚══╝╚══════╝       ╚═════╝░╚══════╝╚═╝░░╚═╝╚═════╝░╚══════╝
+# bone blade
+skeletalLeapCooldown: 30
+skeletalLeapDistance: 1.5
+skeletalLeapDamage: 14  # normal damage not true damage
+
+boneCageLength: 30 # how far the bone projectiles fly
+boneCageStunDuration: 4
+boneCageStopInteractions: false # if true it will stop players from interacting
+boneCageStopAttacking: true
+boneCageCooldown: 60
+
+# ██╗░░░██╗██╗░░░██╗██╗░░░░░░█████╗░░█████╗░███╗░░██╗░██████╗      ░█████╗░██████╗░░█████╗░░██████╗░██████╗██████╗░░█████╗░░██╗░░░░░░░██╗
+# ██║░░░██║██║░░░██║██║░░░░░██╔══██╗██╔══██╗████╗░██║██╔════╝      ██╔══██╗██╔══██╗██╔══██╗██╔════╝██╔════╝██╔══██╗██╔══██╗░██║░░██╗░░██║
+# ╚██╗░██╔╝██║░░░██║██║░░░░░██║░░╚═╝███████║██╔██╗██║╚█████╗░      ██║░░╚═╝██████╔╝██║░░██║╚█████╗░╚█████╗░██████╦╝██║░░██║░╚██╗████╗██╔╝
+# ░╚████╔╝░██║░░░██║██║░░░░░██║░░██╗██╔══██║██║╚████║░╚═══██╗      ██║░░██╗██╔══██╗██║░░██║░╚═══██╗░╚═══██╗██╔══██╗██║░░██║░░████╔═████║░
+# ░░╚██╔╝░░╚██████╔╝███████╗╚█████╔╝██║░░██║██║░╚███║██████╔╝      ╚█████╔╝██║░░██║╚█████╔╝██████╔╝██████╔╝██████╦╝╚█████╔╝░░╚██╔╝░╚██╔╝░
+# ░░░╚═╝░░░░╚═════╝░╚══════╝░╚════╝░╚═╝░░╚═╝╚═╝░░╚══╝╚═════╝░      ░╚════╝░╚═╝░░╚═╝░╚════╝░╚═════╝░╚═════╝░╚═════╝░░╚════╝░░░░╚═╝░░░╚═╝░░
+
+# Vulcan's Wrath (Ability)
+vulcansWrathCooldown: 45
+vulcansWrathDamage: 8.0
+vulcanMaxDistance: 500
+vulcanPower: 2
+vulcanExplosionRadius: 4
+vulcanWrathVisual: false # if you make it true then the magma that spawns will be visual instead of actual blocks and will disapear after 5s
+
+# Passive
+vulcansScattershotDamage: 16.0 # normal damage not true damage
+preEnchantedVulcanQuickchargeLevel: 3 # 0 to disable, max is 3
+
+# ██████╗░██╗░░░░░░█████╗░░█████╗░██████╗░██╗░░░░░██╗░░░██╗░██████╗████████╗
+# ██╔══██╗██║░░░░░██╔══██╗██╔══██╗██╔══██╗██║░░░░░██║░░░██║██╔════╝╚══██╔══╝
+# ██████╦╝██║░░░░░██║░░██║██║░░██║██║░░██║██║░░░░░██║░░░██║╚█████╗░░░░██║░░░
+# ██╔══██╗██║░░░░░██║░░██║██║░░██║██║░░██║██║░░░░░██║░░░██║░╚═══██╗░░░██║░░░
+# ██████╦╝███████╗╚█████╔╝╚█████╔╝██████╔╝███████╗╚██████╔╝██████╔╝░░░██║░░░
+# ╚═════╝░╚══════╝░╚════╝░░╚════╝░╚═════╝░╚══════╝░╚═════╝░╚═════╝░░░░╚═╝░░░
+
+speedLevel: 1 # What speed should bloodlust give after reaching 1+ kills | 0 = 1 potion level
+strengthLevel: 0 # What strength should bloodlust give after reaching 4+ kills | 0 = 1 potion level
+
+bloodlustBorderLogic: true
+bloodlustTrackRange: 80
+bloodTrailCooldown: 60
+bloodTrailDuration: 15 # Set to 0 to make it infinite
+
+infectionDuration: 5
+infectionDamage: 2
+
+hookCooldown: 30
+hookMaxDistance: 100
+hookDamage: 4.0
+hookPullStrength: 2.0
+hookGravity: 0.0025
+
+# ███████╗██████╗░░█████╗░░██████╗████████╗       ░██████╗░█████╗░██╗░░░██╗████████╗██╗░░██╗███████╗
+# ██╔════╝██╔══██╗██╔══██╗██╔════╝╚══██╔══╝       ██╔════╝██╔══██╗╚██╗░██╔╝╚══██╔══╝██║░░██║██╔════╝
+# █████╗░░██████╔╝██║░░██║╚█████╗░░░░██║░░░       ╚█████╗░██║░░╚═╝░╚████╔╝░░░░██║░░░███████║█████╗░░
+# ██╔══╝░░██╔══██╗██║░░██║░╚═══██╗░░░██║░░░       ░╚═══██╗██║░░██╗░░╚██╔╝░░░░░██║░░░██╔══██║██╔══╝░░
+# ██║░░░░░██║░░██║╚█████╔╝██████╔╝░░░██║░░░       ██████╔╝╚█████╔╝░░░██║░░░░░░██║░░░██║░░██║███████╗
+# ╚═╝░░░░░╚═╝░░╚═╝░╚════╝░╚═════╝░░░░╚═╝░░░       ╚═════╝░░╚════╝░░░░╚═╝░░░░░░╚═╝░░░╚═╝░░╚═╝╚══════╝
+
+scytheThrowCooldown: 30
+scytheThrowDamage: 10
+frostDuration: 5
+scytheThrowMaxThrow: 100
+scytheThrowPower: 2
+scytheReturnPower: 2
+frostScytheChargeDuration: 1
+holdForThrowFrostScythe: false # if false it will be offhand instead of hold
+scytheThrowReturnScythe: true
+
+commandOfIceCooldown: 45
+commandOfIceDamage: 4.0 # This is damage what every 1 ice deals so this will deal 6 hearts
+
+#██████╗░██╗░░░██╗██████╗░███████╗        ██████╗░██╗░░░░░░█████╗░██████╗░███████╗
+#██╔══██╗██║░░░██║██╔══██╗██╔════╝        ██╔══██╗██║░░░░░██╔══██╗██╔══██╗██╔════╝
+#██████╔╝██║░░░██║██████╔╝█████╗░░        ██████╦╝██║░░░░░███████║██║░░██║█████╗░░
+#██╔═══╝░██║░░░██║██╔══██╗██╔══╝░░        ██╔══██╗██║░░░░░██╔══██║██║░░██║██╔══╝░░
+#██║░░░░░╚██████╔╝██║░░██║███████╗        ██████╦╝███████╗██║░░██║██████╔╝███████╗
+#╚═╝░░░░░░╚═════╝░╚═╝░░╚═╝╚══════╝        ╚═════╝░╚══════╝╚═╝░░╚═╝╚═════╝░╚══════╝
+
+shadeSoulCooldown: 45
+shadeSoulDamage: 7
+shadeSoulRange: 40
+
+cycloneSlashCooldown: 30
+cycloneSlashDamage: 6
+
+#░█████╗░██╗░░░██╗████████╗██╗░░░░░░█████╗░░██████╗░██████╗
+#██╔══██╗██║░░░██║╚══██╔══╝██║░░░░░██╔══██╗██╔════╝██╔════╝
+#██║░░╚═╝██║░░░██║░░░██║░░░██║░░░░░███████║╚█████╗░╚█████╗░
+#██║░░██╗██║░░░██║░░░██║░░░██║░░░░░██╔══██║░╚═══██╗░╚═══██╗
+#╚█████╔╝╚██████╔╝░░░██║░░░███████╗██║░░██║██████╔╝██████╔╝
+#░╚════╝░░╚═════╝░░░░╚═╝░░░╚══════╝╚═╝░░╚═╝╚═════╝░╚═════╝░
+CutlassParryCooldown: 30
+CutlassCutsCooldown: 15
+cutlassCutDamage: 12
+CutlassParryDuration: 7
+
+#░██╗░░░░░░░██╗██╗████████╗██╗░░██╗███████╗██████╗░        ██████╗░░█████╗░███╗░░██╗███████╗
+#░██║░░██╗░░██║██║╚══██╔══╝██║░░██║██╔════╝██╔══██╗        ██╔══██╗██╔══██╗████╗░██║██╔════╝
+#░╚██╗████╗██╔╝██║░░░██║░░░███████║█████╗░░██████╔╝        ██████╦╝██║░░██║██╔██╗██║█████╗░░
+#░░████╔═████║░██║░░░██║░░░██╔══██║██╔══╝░░██╔══██╗        ██╔══██╗██║░░██║██║╚████║██╔══╝░░
+#░░╚██╔╝░╚██╔╝░██║░░░██║░░░██║░░██║███████╗██║░░██║        ██████╦╝╚█████╔╝██║░╚███║███████╗
+#░░░╚═╝░░░╚═╝░░╚═╝░░░╚═╝░░░╚═╝░░╚═╝╚══════╝╚═╝░░╚═╝        ╚═════╝░░╚════╝░╚═╝░░╚══╝╚══════╝
+
+WitherBoneleapCooldown: 10
+WitherBoneCleansingCooldown: 30
+WitherBoneLeapHorizontalStrength: 1.5
+WitherBoneLeapVerticalStrength: 0.6
+WitherBoneCleansingDuration: 5
+
+#███████╗░█████╗░██████╗░████████╗██╗░░██╗       ░██████╗░░█████╗░██╗░░░██╗███╗░░██╗████████╗██╗░░░░░███████╗████████╗
+#██╔════╝██╔══██╗██╔══██╗╚══██╔══╝██║░░██║        ██╔════╝░██╔══██╗██║░░░██║████╗░██║╚══██╔══╝██║░░░░░██╔════╝╚══██╔══╝
+#█████╗░░███████║██████╔╝░░░██║░░░███████║        ██║░░██╗░███████║██║░░░██║██╔██╗██║░░░██║░░░██║░░░░░█████╗░░░░░██║░░░
+#██╔══╝░░██╔══██║██╔══██╗░░░██║░░░██╔══██║        ██║░░╚██╗██╔══██║██║░░░██║██║╚████║░░░██║░░░██║░░░░░██╔══╝░░░░░██║░░░
+#███████╗██║░░██║██║░░██║░░░██║░░░██║░░██║        ╚██████╔╝██║░░██║╚██████╔╝██║░╚███║░░░██║░░░███████╗███████╗░░░██║░░░
+#╚══════╝╚═╝░░╚═╝╚═╝░░╚═╝░░░╚═╝░░░╚═╝░░╚═╝        ░╚═════╝░╚═╝░░╚═╝░╚═════╝░╚═╝░░╚══╝░░░╚═╝░░░╚══════╝╚══════╝░░░╚═╝░░░
+mudGravity: 0.0025 # set it to 0 to disable gravity
+
+EarthGauntletMudslide: 18
+mudMaxDistance: 100
+mudDamage: 4
+muddiedDuration: 4
+
+EarthGauntletMeteorStrike: 30
+meteorUseDuration: 5 # how long before going on cooldown if didn't hit a target
+meteorDamage: 14.0
+meteorStrikeKnockback: 8.0
+
+#░██████╗██╗░░██╗░█████╗░██████╗░░█████╗░░██╗░░░░░░░██╗  ██████╗░██╗░░░░░░█████╗░██████╗░███████╗
+#██╔════╝██║░░██║██╔══██╗██╔══██╗██╔══██╗░██║░░██╗░░██║  ██╔══██╗██║░░░░░██╔══██╗██╔══██╗██╔════╝
+#╚█████╗░███████║███████║██║░░██║██║░░██║░╚██╗████╗██╔╝  ██████╦╝██║░░░░░███████║██║░░██║█████╗░░
+#░╚═══██╗██╔══██║██╔══██║██║░░██║██║░░██║░░████╔═████║░  ██╔══██╗██║░░░░░██╔══██║██║░░██║██╔══╝░░
+#██████╔╝██║░░██║██║░░██║██████╔╝╚█████╔╝░░╚██╔╝░╚██╔╝░  ██████╦╝███████╗██║░░██║██████╔╝███████╗
+#╚═════╝░╚═╝░░╚═╝╚═╝░░╚═╝╚═════╝░░╚════╝░░░░╚═╝░░░╚═╝░░  ╚═════╝░╚══════╝╚═╝░░╚═╝╚═════╝░╚══════╝
+# SHADOW BLADE
+ShadowBladeLeapCooldown: 30
+ShadowBladeDaggerCooldown: 15
+shadowDaggerDistance: 10.0
+ShadowBladeLeapDistance: 30.0
+shadowDaggerDamage: 10.0
+shadowBladeLeapSpeed: 2.0
+shadowLeapStopWhenTouchingBlocks: false
+shadowBladeBorderLogic: true
+
+#██████╗░░█████╗░██╗░░░░░░█████╗░██████╗░██╗███╗░░██╗██╗░██████╗  ░█████╗░██╗░░██╗███████╗
+#██╔══██╗██╔══██╗██║░░░░░██╔══██╗██╔══██╗██║████╗░██║╚█║██╔════╝  ██╔══██╗╚██╗██╔╝██╔════╝
+#██████╔╝███████║██║░░░░░███████║██║░░██║██║██╔██╗██║░╚╝╚█████╗░  ███████║░╚███╔╝░█████╗░░
+#██╔═══╝░██╔══██║██║░░░░░██╔══██║██║░░██║██║██║╚████║░░░░╚═══██╗  ██╔══██║░██╔██╗░██╔══╝░░
+#██║░░░░░██║░░██║███████╗██║░░██║██████╔╝██║██║░╚███║░░░██████╔╝  ██║░░██║██╔╝╚██╗███████╗
+#╚═╝░░░░░╚═╝░░╚═╝╚══════╝╚═╝░░╚═╝╚═════╝░╚═╝╚═╝░░╚══╝░░░╚═════╝░  ╚═╝░░╚═╝╚═╝░░╚═╝╚══════╝
+paladinEarthShatterCooldown: 45
+earthShatterRadius: 10
+earthShatterDamage: 5
+
+stalwartAbsorptionNerf: 1 # the higher the number the weaker the absorption becomes
+paladinStalwartAbsorptionDuration: 5
+paladinStalwartAbsorptionCooldown: 45
+absorptionDamageLimit: 35
+
+
+# ██╗██╗░░░░░██╗░░░░░██╗░░░██╗░██████╗██╗░█████╗░███╗░░██╗      ░██╗░░░░░░░██╗░█████╗░███╗░░██╗██████╗░
+# ██║██║░░░░░██║░░░░░██║░░░██║██╔════╝██║██╔══██╗████╗░██║      ░██║░░██╗░░██║██╔══██╗████╗░██║██╔══██╗
+# ██║██║░░░░░██║░░░░░██║░░░██║╚█████╗░██║██║░░██║██╔██╗██║      ░╚██╗████╗██╔╝███████║██╔██╗██║██║░░██║
+# ██║██║░░░░░██║░░░░░██║░░░██║░╚═══██╗██║██║░░██║██║╚████║      ░░████╔═████║░██╔══██║██║╚████║██║░░██║
+# ██║███████╗███████╗╚██████╔╝██████╔╝██║╚█████╔╝██║░╚███║      ░░╚██╔╝░╚██╔╝░██║░░██║██║░╚███║██████╔╝
+# ╚═╝╚══════╝╚══════╝░╚═════╝░╚═════╝░╚═╝░╚════╝░╚═╝░░╚══╝      ░░░╚═╝░░░╚═╝░░╚═╝░░╚═╝╚═╝░░╚══╝╚═════╝░
+
+# ── Wand of Illusion ─────────────────────────────────────────────────────────
+# Kill a mob to capture it, then hold right-click to disguise as it.
+# Health is scaled for every mob. Horse disguises additionally roll vanilla
+# horse speed and jump strength; every other disguise keeps your own gear stats.
+illusion:
+  enabled: true
+  # Keep the captured mob in the wand after disguising.
+  # false (default) = one-time use: capturing stores the mob and a successful
+  # disguise consumes it, so the wand is empty until you capture again.
+  keep-captured-mob: false
+  # Cooldown (seconds) between mob abilities.
+  ability-cooldown: 10
+  # Seconds to hold right-click before the disguise triggers.
+  charge-duration: 2
+  # health = clamp(vanillaHealth * scale, floor, max)
+  # Set floor or max to 0 to disable that limit.
+  health:
+    scale: 0.25
+    floor: 20.0
+    max: 100.0
+    # Absolute HP overrides (bypass scale, still limited by floor/max).
+    # overrides:
+    #   WITHER: 75.0
+    overrides: {}
+  # Horse-family disguises roll random stats instead of the health scale.
+  horse:
+    random-health: true
+    health-min: 20.0
+    health-max: 30.0
+    # Vanilla horse ranges (player movement speed base is 0.1).
+    speed-min: 0.1125
+    speed-max: 0.3375
+    jump-min: 0.4
+    jump-max: 1.0
+  # Fire resistance, water breathing, night vision, etc.
+  passives: true
+  # Strider: permanent Fire Resistance plus a lava-walk passive.
+  strider:
+    lava-walk: true
+  # Hostile mobs ignore mob disguises (captured-player disguises keep aggro).
+  aggro-immunity: true
+  # Play a swing / spell animation on the fake entity when an ability fires.
+  cast-animation: true
+  # Multiplier for every mob ability's damage (armour still applies).
+  ability-damage-scale: 1.0
+  # Empty-hand melee damage = the vanilla mob's damage (attribute + held weapon)
+  # multiplied by this value. 0.25 puts a Warden hit at about 3.75 hearts.
+  melee:
+    scale: 0.25
+  # Real Evoker Fangs damage for a disguised Evoker.
+  evoker:
+    fangs-damage: 6.0
+  # Blaze ability volley.
+  blaze:
+    volley-count: 3
+    volley-interval: 5
+  # Sonic Boom deals fixed true damage that bypasses armour and shields.
+  sonic-boom-damage: 20.0
+  wither:
+    # The fake Wither must never show the vanilla boss bar.
+    hide-boss-bar: true
+  flight:
+    enabled: true
+    # 0.1 is creative-style flight; the Wither uses this too.
+    speed: 0.1
+    no-fall-damage: true
+  creeper-explosion-strength: 3.0
+  # Shared by Blaze and Ghast.
+  fireball-strength: 2.0
+  # Ignore captured mobs and pick one of random-mobs instead.
+  random-mob: false
+  random-mobs:
+    - ENDERMAN
+    - CREEPER
+    - WARDEN
+    - BAT
+    - BLAZE
+    - IRON_GOLEM
+
+# ██╗░░██╗██╗░░░██╗██████╗░███████╗██████╗░██╗░█████╗░███╗░░██╗
+# ██║░░██║╚██╗░██╔╝██╔══██╗██╔════╝██╔══██╗██║██╔══██╗████╗░██║
+# ███████║░╚████╔╝░██████╔╝█████╗░░██████╔╝██║██║░░██║██╔██╗██║
+# ██╔══██║░░╚██╔╝░░██╔═══╝░██╔══╝░░██╔══██╗██║██║░░██║██║╚████║
+# ██║░░██║░░░██║░░░██║░░░░░███████╗██║░░██║██║╚█████╔╝██║░╚███║
+# ╚═╝░░╚═╝░░░╚═╝░░░╚═╝░░░░░╚══════╝╚═╝░░╚═╝╚═╝░╚════╝░╚═╝░░╚══╝
+hollowedFlamesDamage: 1
+hollowedFlamesDuration: 4
+
+scorchingCooldown: 30
+scorchingDamage: 6
+
+holyLanceCooldown: 60
+holyLanceDamage: 6.0
+holyLanceRadius: 3
+
+# ███╗░░██╗██╗░██████╗░██╗░░██╗████████╗        ██████╗░██╗███████╗██████╗░░█████╗░███████╗██████╗░
+# ████╗░██║██║██╔════╝░██║░░██║╚══██╔══╝        ██╔══██╗██║██╔════╝██╔══██╗██╔══██╗██╔════╝██╔══██╗
+# ██╔██╗██║██║██║░░██╗░███████║░░░██║░░░        ██████╔╝██║█████╗░░██████╔╝██║░░╚═╝█████╗░░██████╔╝
+# ██║╚████║██║██║░░╚██╗██╔══██║░░░██║░░░        ██╔═══╝░██║██╔══╝░░██╔══██╗██║░░██╗██╔══╝░░██╔══██╗
+# ██║░╚███║██║╚██████╔╝██║░░██║░░░██║░░░        ██║░░░░░██║███████╗██║░░██║╚█████╔╝███████╗██║░░██║
+# ╚═╝░░╚══╝╚═╝░╚═════╝░╚═╝░░╚═╝░░░╚═╝░░░        ╚═╝░░░░░╚═╝╚══════╝╚═╝░░╚═╝░╚════╝░╚══════╝╚═╝░░╚═╝
+
+transformationDuration: 1
+transformationCooldown: 30
+transformationSpeed: 0.4
+transformationDamage: 6
+
+crimsonUseDuration: 5 # how long before going on cooldown if didn't hit a target
+crimsonBiteDuration: 10 # how long the health steal lasts
+crimsonBiteCooldown: 60
+crimsonBiteHealthSteal: 4.0
+
+
+#██╗░░██╗███╗░░██╗██╗░██████╗░██╗░░██╗████████╗███████╗░█████╗░██╗░░░░░██╗░░░░░
+#██║░██╔╝████╗░██║██║██╔════╝░██║░░██║╚══██╔══╝██╔════╝██╔══██╗██║░░░░░██║░░░░░
+#█████═╝░██╔██╗██║██║██║░░██╗░███████║░░░██║░░░█████╗░░███████║██║░░░░░██║░░░░░
+#██╔═██╗░██║╚████║██║██║░░╚██╗██╔══██║░░░██║░░░██╔══╝░░██╔══██║██║░░░░░██║░░░░░
+#██║░╚██╗██║░╚███║██║╚██████╔╝██║░░██║░░░██║░░░██║░░░░░██║░░██║███████╗███████╗
+#╚═╝░░╚═╝╚═╝░░╚══╝╚═╝░╚═════╝░╚═╝░░╚═╝░░░╚═╝░░░╚═╝░░░░░╚═╝░░╚═╝╚══════╝╚══════╝
+KnightfallSpeedAmplifier: 1
+knightfallDamageLimit: 12 # the max damage landing a hit with the mace does, set it to 0 to disable the limit
+knightfallCooldown: 0 # the cooldown of macing
+
+cloakChances: 10
+cloakDuration: 3
+
+grapplingHookCooldown: 10
+grapplingHookStrength: 1.5
+grapplingHookLeapStrength: 1.5
+grapplingHookMaxDistance: 50
+
+hammerThrowCooldown: 30
+hammerThrowDamage: 6 # True Damage
+hammerThrowSpeed: 2
+hammerThrowStunShield: true
+hammerThrowMaxDistance: 100
+hammerThrowStunShieldDuration: 5
+
+#
+#███████╗░█████╗░██╗░░░░░██╗██████╗░░██████╗███████╗
+#██╔════╝██╔══██╗██║░░░░░██║██╔══██╗██╔════╝██╔════╝
+#█████╗░░██║░░╚═╝██║░░░░░██║██████╔╝╚█████╗░█████╗░░
+#██╔══╝░░██║░░██╗██║░░░░░██║██╔═══╝░░╚═══██╗██╔══╝░░
+#███████╗╚█████╔╝███████╗██║██║░░░░░██████╔╝███████╗
+#╚══════╝░╚════╝░╚══════╝╚═╝╚═╝░░░░░╚═════╝░╚══════╝
+EclipseTrueInvisDuration: 4
+EclipseTrueInvisCooldown: 30
+EclipseLeapCooldown: 30
+EclipseLeapStrength: 2
+EclipseStarsRange: 50
+EclipseStarsCooldown: 30
+eclipseMoonlitStarsDamage: 6
+EclipseExplosionCooldown: 30
+EclipseExplosionStrength: 2
+
+#███╗░░██╗██╗░░░██╗██╗░░██╗███████╗
+#████╗░██║██║░░░██║██║░██╔╝██╔════╝
+#██╔██╗██║██║░░░██║█████═╝░█████╗░░
+#██║╚████║██║░░░██║██╔═██╗░██╔══╝░░
+#██║░╚███║╚██████╔╝██║░╚██╗███████╗
+#╚═╝░░╚══╝░╚═════╝░╚═╝░░╚═╝╚══════╝
+nukeRemoteCooldownMinutes: 10
+nukeDamage: 100
+nukeRadius: 100
+nukeDuration: 30
+nukeAnnounceEvery: 10
+
+#░██████╗████████╗██████╗░██╗██╗░░██╗███████╗██████╗░
+#██╔════╝╚══██╔══╝██╔══██╗██║██║░██╔╝██╔════╝██╔══██╗
+#╚█████╗░░░░██║░░░██████╔╝██║█████═╝░█████╗░░██████╔╝
+#░╚═══██╗░░░██║░░░██╔══██╗██║██╔═██╗░██╔══╝░░██╔══██╗
+#██████╔╝░░░██║░░░██║░░██║██║██║░╚██╗███████╗██║░░██║
+#╚═════╝░░░░╚═╝░░░╚═╝░░╚═╝╚═╝╚═╝░░╚═╝╚══════╝╚═╝░░╚═╝
+stabShotRadius: 5
+stabShotRadiusY: 100
+stabShotDamage: 8
+stabShotCooldown: 60
+stabShotExplosionPower: 3
+
+orbitalShotCooldown: 120
+orbitalShotRadius: 20
+orbitalShotStrikes: 40
+orbitalShotExplosionPower: 2
+
+
+# ░█████╗░██████╗░░█████╗░███████╗██╗░░░██╗       ░██████╗██╗░░░░░░█████╗░████████╗░██████╗
+# ██╔══██╗██╔══██╗██╔══██╗╚════██║╚██╗░██╔╝       ██╔════╝██║░░░░░██╔══██╗╚══██╔══╝██╔════╝
+# ██║░░╚═╝██████╔╝███████║░░███╔═╝░╚████╔╝░       ╚█████╗░██║░░░░░██║░░██║░░░██║░░░╚█████╗░
+# ██║░░██╗██╔══██╗██╔══██║██╔══╝░░░░╚██╔╝░░       ░╚═══██╗██║░░░░░██║░░██║░░░██║░░░░╚═══██╗
+# ╚█████╔╝██║░░██║██║░░██║███████╗░░░██║░░░       ██████╔╝███████╗╚█████╔╝░░░██║░░░██████╔╝
+# ░╚════╝░╚═╝░░╚═╝╚═╝░░╚═╝╚══════╝░░░╚═╝░░░       ╚═════╝░╚══════╝░╚════╝░░░░╚═╝░░░╚═════╝░
+
+crazySlotsCooldown: 60
+crazySlotsDuration: 30
+
+#░██╗░░░░░░░██╗██╗███╗░░██╗██████╗░░██╗░░░░░░░██╗███████╗░█████╗░██╗░░░██╗███████╗██████╗░
+#░██║░░██╗░░██║██║████╗░██║██╔══██╗░██║░░██╗░░██║██╔════╝██╔══██╗██║░░░██║██╔════╝██╔══██╗
+#░╚██╗████╗██╔╝██║██╔██╗██║██║░░██║░╚██╗████╗██╔╝█████╗░░███████║╚██╗░██╔╝█████╗░░██████╔╝
+#░░████╔═████║░██║██║╚████║██║░░██║░░████╔═████║░██╔══╝░░██╔══██║░╚████╔╝░██╔══╝░░██╔══██╗
+#░░╚██╔╝░╚██╔╝░██║██║░╚███║██████╔╝░░╚██╔╝░╚██╔╝░███████╗██║░░██║░░╚██╔╝░░███████╗██║░░██║
+#░░░╚═╝░░░╚═╝░░╚═╝╚═╝░░╚══╝╚═════╝░░░░╚═╝░░░╚═╝░░╚══════╝╚═╝░░╚═╝░░░╚═╝░░░╚══════╝╚═╝░░╚═╝
+windweaver:
+  dashCooldown: 15
+  dashStrength: 2
+  speedAfterDashDuration: 4
+  gustCooldown: 30
+  gustStrength: 1

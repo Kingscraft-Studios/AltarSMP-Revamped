@@ -5,7 +5,13 @@ import net.kingscraft.altarsmp.ability.AbilityDispatcher;
 import net.kingscraft.altarsmp.ability.AbilityInputListener;
 import net.kingscraft.altarsmp.ability.AbilityRegistry;
 import net.kingscraft.altarsmp.ability.abilities.Abilities;
+import net.kingscraft.altarsmp.bossbar.BossBarManager;
+import net.kingscraft.altarsmp.command.KnightfallCommand;
+import net.kingscraft.altarsmp.command.SetKillsCommand;
 import net.kingscraft.altarsmp.config.Config;
+import net.kingscraft.altarsmp.core.KillTracker;
+import net.kingscraft.altarsmp.core.KillType;
+import net.kingscraft.altarsmp.core.KnightFallKillTracker;
 import net.kingscraft.altarsmp.item.CustomItemRegistry;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -16,9 +22,11 @@ public final class AltarSMP extends JavaPlugin {
     public KillTracker ANCIENTBLADE_KILL_TRACKER;
     public KnightFallKillTracker KNIGHTFALL_KILL_TRACKER;
     private Config config;
+
     private AbilityCooldownManager cooldownManager;
     private AbilityDispatcher dispatcher;
     private AbilityRegistry abilityRegistry;
+
     private BukkitTask cooldownPruneTask;
 
     private static AltarSMP instance;
@@ -43,8 +51,19 @@ public final class AltarSMP extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents( new AbilityInputListener(abilityRegistry, dispatcher), this);
 
+        // TODO: First Check Whether the Command is registered first if yes Register if not Log Severe!
+        SetKillsCommand setKillsCommand = new SetKillsCommand();
+        getCommand("setkills").setExecutor(setKillsCommand);
+        getCommand("setkills").setTabCompleter(setKillsCommand);
+
+        KnightfallCommand knightfallCommand = new KnightfallCommand();
+        getCommand("knightfall").setExecutor(knightfallCommand);
+        getCommand("knightfall").setTabCompleter(knightfallCommand);
+
         // Periodically drop expired cooldown entries so the map cannot grow forever.
         cooldownPruneTask = getServer().getScheduler().runTaskTimer(this, cooldownManager::pruneExpired, 20L * 60, 20L * 60);
+
+        BossBarManager.start();
 
         // bStats
         new Metrics(this, 34971);
@@ -56,6 +75,8 @@ public final class AltarSMP extends JavaPlugin {
             cooldownPruneTask.cancel();
             cooldownPruneTask = null;
         }
+
+        BossBarManager.shutdown();
 
         config.save();
 

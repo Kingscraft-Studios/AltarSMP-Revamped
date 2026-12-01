@@ -4,8 +4,10 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.Consumable;
 import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
 import net.kingscraft.altarsmp.AltarSMP;
+import net.kingscraft.altarsmp.messages.SeasonOneMessages;
 import net.kyori.adventure.key.Key;
 import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.components.CustomModelDataComponent;
@@ -46,6 +48,50 @@ public class ItemUtil {
         } else {
             setCustomModelData(itemMeta, 1);
         }
+    }
+
+    public static ItemStack applyKnightfallKills(ItemStack itemStack, Player player) {
+        if (itemStack == null) {
+            return null;
+        }
+
+        int kills = player == null
+                ? 0
+                : AltarSMP.getInstance().getKnightfallKillTracker().getKillCount(player);
+
+        ItemMeta meta = itemStack.getItemMeta();
+        if (meta == null) {
+            return itemStack;
+        }
+
+        applyKnightfallDisplay(meta, kills);
+        meta.lore(SeasonOneMessages.getKnightfallLore(kills));
+        itemStack.setItemMeta(meta);
+
+        return itemStack;
+    }
+
+    public static void refreshKnightfallItems(Player player) {
+        if (player == null) {
+            return;
+        }
+
+        for (ItemStack stack : player.getInventory().getContents()) {
+            refreshKnightfallStack(stack, player);
+        }
+
+        refreshKnightfallStack(player.getInventory().getItemInOffHand(), player);
+        refreshKnightfallStack(player.getItemOnCursor(), player);
+
+        player.updateInventory();
+    }
+
+    private static void refreshKnightfallStack(ItemStack stack, Player player) {
+        if (stack == null || !"knightfall".equals(getItemId(stack))) {
+            return;
+        }
+
+        applyKnightfallKills(stack, player);
     }
 
     public static void applyCustomPdc(ItemStack itemStack, String itemId) {

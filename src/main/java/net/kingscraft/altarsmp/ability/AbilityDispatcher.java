@@ -1,7 +1,8 @@
 package net.kingscraft.altarsmp.ability;
 
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
 import org.bukkit.entity.Player;
 
 public class AbilityDispatcher {
@@ -20,10 +21,11 @@ public class AbilityDispatcher {
     }
 
     private boolean activate(Player player, Ability ability) {
-        if (cooldownManager.isOnCooldown(player, ability)) {
-            long remaining = cooldownManager.getRemainingCooldown(player, ability);
+        if (!ability.isReady(player, cooldownManager)) {
+            Component message = ability.getNotReadyMessage(player, cooldownManager);
 
-            player.sendMessage(Component.text("Ability is on cooldown for " + remaining + " seconds.", NamedTextColor.RED));
+            player.sendActionBar(message);
+            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, SoundCategory.NEUTRAL, 1.0f, 1.0f);
 
             return false;
         }
@@ -31,7 +33,11 @@ public class AbilityDispatcher {
         if (!ability.activate(player))
             return false;
 
-        cooldownManager.setCooldown(player, ability);
+        player.swingMainHand();
+        player.updateInventory();
+
+        ability.onSuccess(player, cooldownManager);
+        ability.showBossBar(player);
 
         return true;
     }

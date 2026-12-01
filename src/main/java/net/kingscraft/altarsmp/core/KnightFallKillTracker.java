@@ -1,5 +1,7 @@
-package net.kingscraft.altarsmp;
+package net.kingscraft.altarsmp.core;
 
+import net.kingscraft.altarsmp.AltarSMP;
+import net.kingscraft.altarsmp.ability.abilities.knightfall.KnightfallEnchantments;
 import org.bukkit.entity.Player;
 
 public class KnightFallKillTracker extends KillTracker {
@@ -11,10 +13,6 @@ public class KnightFallKillTracker extends KillTracker {
     public void setKillCount(Player player, int killCount) {
         super.setKillCount(player, killCount);
 
-        if (!this.plugin.isEnabled()) {
-            return;
-        }
-        // TODO: FIX ME!
-//        this.plugin.getServer().getScheduler().runTask(this.plugin, () -> KnightfallEnchantments.applyToAll(player));
+        this.plugin.getServer().getScheduler().runTask(this.plugin, () -> KnightfallEnchantments.applyToAll(player));
     }
 }

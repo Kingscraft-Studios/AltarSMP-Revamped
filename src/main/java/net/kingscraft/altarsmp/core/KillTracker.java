@@ -1,5 +1,6 @@
-package net.kingscraft.altarsmp;
+package net.kingscraft.altarsmp.core;
 
+import net.kingscraft.altarsmp.AltarSMP;
 import net.kingscraft.altarsmp.config.KillStorage;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
@@ -36,6 +37,11 @@ public class KillTracker {
         UUID uuid = player.getUniqueId();
         this.killCounts.put(uuid, killCount);
         store(uuid, player.getName(), killCount);
+    }
+
+    // TODO: inline this instead and remove this!
+    public void incrementKillCount(Player player) {
+        setKillCount(player, getKillCount(player) + 1);
     }
 
     public int getKillCount(Player player) {

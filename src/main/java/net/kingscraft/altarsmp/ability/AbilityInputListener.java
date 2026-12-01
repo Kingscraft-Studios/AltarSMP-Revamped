@@ -44,7 +44,7 @@ public class AbilityInputListener implements Listener {
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
-        ItemStack itemStack = CustomItemRegistry.getKnightfall();
+        ItemStack itemStack = CustomItemRegistry.getKnightfall(event.getPlayer());
 
         event.getPlayer().getInventory().setItemInMainHand(itemStack);
     }

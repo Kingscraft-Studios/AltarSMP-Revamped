@@ -1,7 +1,7 @@
 package net.kingscraft.altarsmp.config;
 
 import net.kingscraft.altarsmp.AltarSMP;
-import net.kingscraft.altarsmp.KillType;
+import net.kingscraft.altarsmp.core.KillType;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
